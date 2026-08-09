@@ -1,0 +1,64 @@
+train_files:
+  - data/processed/stage1/train.jsonl
+val_files:
+  - data/raw/val/family
+model_name_or_path: models/Qwen3-8B
+output_dir: outputs/stage1
+resume_from: null
+overwrite_output_dir: false
+cls_token: <CLS>
+readout_mode: cls
+max_length: 3072
+include_fewshots: true
+case_head_fraction: 0.55
+y2_positive_min_value: 2.0
+require_patient_has_variant: true
+deduplicate_records: true
+require_disjoint_families: true
+head_hidden_dim: 256
+head_dropout: 0.4
+use_y2_head: true
+use_lora: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.2
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, up_proj, down_proj, gate_proj]
+use_rslora: false
+gradient_checkpointing: true
+attention_implementation: sdpa
+precision: bf16
+epochs: 6
+train_batch_size: 8
+eval_batch_size: 16
+target_global_batch_size: 32
+gradient_accumulation_steps: null
+lora_learning_rate: 5.0e-5
+cls_learning_rate: 1.0e-4
+classifier_learning_rate: 1.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+seed: 42
+allow_tf32: true
+deterministic: false
+oversample_positive_ratio: 0.01
+oversample_max_repeats: 10
+use_focal_y1: true
+focal_gamma_y1: 1.0
+use_focal_y2: true
+focal_gamma_y2: 1.0
+label_smoothing: 0.0
+pos_weight_cap_y1: 8.0
+pos_weight_cap_y2: 4.0
+loss_weight_y1: 1.0
+loss_weight_y2: 1.0
+y2_loss_scope: all
+family_rank_loss_weight: 0.0
+selection_metric: family_complete_mrr_y1
+selection_mode: max
+early_stopping_patience: 0
+save_every_epoch: false
+num_workers: 0
+pin_memory: true
+log_every_steps: 20
+ddp_backend: nccl

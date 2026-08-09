@@ -1,0 +1,34 @@
+models/
+data/
+outputs/
+__pycache__/
+*.py[cod]
+.cache/
+.venv/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Clinical and genomic data (never commit patient-level inputs)
+*.vcf
+*.vcf.gz
+*.bcf
+
+# Model checkpoints and experiment artifacts
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.log
+
+# Test, editor, and operating-system artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
